@@ -15,27 +15,25 @@ class ShoppingListRepository(
     private val remoteStorage: ShoppingListRemoteStorage,
 ) {
     suspend fun toggle(item: ShoppingListItem): ToggleResult {
-        val toggledItem = item.copy(completed = !item.completed)
-        try {
-            remoteStorage.save(toggledItem)
-        } catch (_: Exception) {
-            return ToggleResult.Failure
-        }
-        localStorage.save(toggledItem)
-        return ToggleResult.Success(toggledItem)
+        TODO(
+            reason = """
+            Task #2:
+                Copy 'item' so that its 'completed' is toggled.
+                Save it to remote storage. If that succeeds, save it to local storage as well.
+                Return an appropriate 'ToggleResult'.
+            """.trimIndent()
+        )
     }
 
     suspend fun getList(): GetListResult {
-        localStorage.getList()?.let { return GetListResult.Success(it) }
-
-        val remoteList = try {
-            remoteStorage.getList()
-        } catch (_: Exception) {
-            return GetListResult.Failure
-        }
-
-        localStorage.saveList(remoteList)
-        return GetListResult.Success(remoteList)
+        TODO(
+            reason = """
+            Task #1:
+                Return the list from local storage if it's there.
+                Otherwise, get it from remote storage (handle Exceptions), cache it and then return it.
+                Return an appropriate 'GetListResult'.
+            """.trimIndent()
+        )
     }
 }
 
